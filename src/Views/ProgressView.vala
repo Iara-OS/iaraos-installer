@@ -25,29 +25,19 @@ public class ProgressView : Adw.NavigationPage {
     private const int NUM_STEP = 5;
 
     construct {
-        var logo_icon_name = Environment.get_os_info ("LOGO");
-        if (logo_icon_name == "" || logo_icon_name == null) {
-            logo_icon_name = "distributor-logo";
-        }
-
-        var logo = new Adw.Avatar (192, "", false) {
-            // In case the wallpaper can't be loaded, we don't want an icon or text
-            icon_name = "invalid-icon-name"
-        };
-        logo.custom_image = Gdk.Texture.from_resource ("/io/elementary/installer/wallpaper.jpg");
-
-        var icon = new Gtk.Image () {
-            icon_name = logo_icon_name + "-symbolic",
-            pixel_size = 192
-        };
-        icon.add_css_class ("logo");
-
-        var logo_overlay = new Gtk.Overlay () {
-            child = logo,
+        var logo_icon = new Gtk.Image.from_resource ("/io/elementary/installer/iaraos.svg") {
+            pixel_size = 192,
             halign = CENTER,
             valign = CENTER
         };
-        logo_overlay.add_overlay (icon);
+        logo_icon.add_css_class ("brand-icon");
+
+        var logo_plate = new Gtk.Box (VERTICAL, 0) {
+            halign = CENTER,
+            valign = CENTER
+        };
+        logo_plate.add_css_class ("install-logo-plate");
+        logo_plate.append (logo_icon);
 
         unowned LogHelper log_helper = LogHelper.get_default ();
         terminal_view = new Installer.Terminal (log_helper.buffer);
@@ -55,7 +45,7 @@ public class ProgressView : Adw.NavigationPage {
         var logo_stack = new Gtk.Stack () {
             transition_type = Gtk.StackTransitionType.OVER_UP_DOWN
         };
-        logo_stack.add_child (logo_overlay);
+        logo_stack.add_child (logo_plate);
         logo_stack.add_child (terminal_view);
 
         var terminal_button = new Gtk.ToggleButton () {
@@ -87,7 +77,7 @@ public class ProgressView : Adw.NavigationPage {
         content_area.attach (terminal_button, 1, 1);
         content_area.attach (progressbar, 0, 2, 2);
 
-        title = _("Installing");
+        title = _("Installing IaraOS");
         child = content_area;
 
         terminal_button.toggled.connect (() => {
@@ -97,7 +87,7 @@ public class ProgressView : Adw.NavigationPage {
                 terminal_view.attempt_scroll ();
             } else {
                 terminal_button.tooltip_text = _("Show log");
-                logo_stack.visible_child = logo_overlay;
+                logo_stack.visible_child = logo_plate;
             }
         });
     }
@@ -226,17 +216,17 @@ public class ProgressView : Adw.NavigationPage {
                 case EXTRACT:
                     fraction += 2 * (1.0 / NUM_STEP);
                     ///TRANSLATORS: The current step of the installer back-end
-                    step_string = _("Extracting Files");
+                    step_string = _("Copying IaraOS");
                     break;
                 case CONFIGURE:
                     fraction += 3 * (1.0 / NUM_STEP);
                     ///TRANSLATORS: The current step of the installer back-end
-                    step_string = _("Configuring the System");
+                    step_string = _("Personalizing the System");
                     break;
                 case BOOTLOADER:
                     fraction += 4 * (1.0 / NUM_STEP);
                     ///TRANSLATORS: The current step of the installer back-end
-                    step_string = _("Finishing the Installation");
+                    step_string = _("Finishing IaraOS Setup");
                     break;
                 default:
                     break;

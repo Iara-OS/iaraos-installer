@@ -43,12 +43,12 @@ public class Installer.DiskView : AbstractInstallerView {
         };
         image_overlay.add_overlay (install_badge);
 
-        title = _("Select a Drive");
+        title = _("Choose an Installation Disk");
 
         var install_label = new Gtk.Label (title);
 
         var install_desc_label = new Gtk.Label (
-            _("This will erase all data on the selected drive. If you have not backed your data up, you can cancel the installation and use Demo Mode.")
+            _("IaraOS will erase the selected disk and create a clean desktop-ready layout. Back up anything important before continuing.")
         ) {
             wrap = true,
             xalign = 0
@@ -68,7 +68,7 @@ public class Installer.DiskView : AbstractInstallerView {
         };
         load_spinner.start ();
 
-        var load_label = new Gtk.Label (_("Getting the current configuration…")) {
+        var load_label = new Gtk.Label (_("Checking available disks…")) {
             wrap = true
         };
         load_label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);

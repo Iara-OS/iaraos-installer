@@ -22,8 +22,10 @@ public abstract class AbstractInstallerView : Adw.NavigationPage {
             valign = CENTER
         };
         title_area.add_css_class (Granite.STYLE_CLASS_H2_LABEL);
+        title_area.add_css_class ("installer-title-area");
 
         content_area = new Gtk.Box (VERTICAL, 24);
+        content_area.add_css_class ("installer-content-area");
 
         var content_clamp = new Adw.Clamp () {
             child = content_area
@@ -74,6 +76,7 @@ public abstract class AbstractInstallerView : Adw.NavigationPage {
             margin_bottom = 12,
             margin_start = 12
         };
+        main_box.add_css_class ("installer-surface");
         main_box.append (box);
         main_box.append (action_area);
 

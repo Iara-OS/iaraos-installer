@@ -109,7 +109,7 @@ public class Installer.PartitioningView : AbstractInstallerView {
         };
         load_spinner.start ();
 
-        var load_label = new Gtk.Label (_("Getting the current configuration…"));
+        var load_label = new Gtk.Label (_("Reading disk layout…"));
         load_label.add_css_class (Granite.STYLE_CLASS_H2_LABEL);
 
         var load_box = new Gtk.Box (VERTICAL, 12) {

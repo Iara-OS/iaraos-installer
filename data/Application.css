@@ -2,6 +2,55 @@
     min-width: 86px; /* https://github.com/elementary/granite/issues/577#issuecomment-1318979272 */
 }
 
+.installer-surface {
+    background:
+        linear-gradient(
+            to bottom,
+            alpha(@theme_base_color, 0.96),
+            alpha(@theme_base_color, 0.86)
+        );
+    border-radius: 18px;
+}
+
+.installer-title-area {
+    margin: 12px;
+}
+
+.installer-content-area {
+    margin: 12px;
+}
+
+.brand-icon {
+    -gtk-icon-shadow:
+        0 1px 1px alpha(black, 0.18),
+        0 14px 28px alpha(black, 0.16);
+}
+
+.install-logo-plate {
+    background:
+        linear-gradient(
+            to bottom,
+            alpha(@theme_base_color, 0.94),
+            alpha(@theme_bg_color, 0.78)
+        );
+    border: 1px solid alpha(@borders, 0.45);
+    border-radius: 38px;
+    box-shadow:
+        inset 0 1px 0 0 alpha(white, 0.35),
+        0 18px 40px alpha(black, 0.16);
+    margin: 24px;
+    padding: 36px;
+}
+
+.image-button {
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.image-button:checked {
+    background: alpha(@accent_color, 0.16);
+}
+
 .logo {
     animation: rainbow-bg 30s linear infinite;
     background-image: linear-gradient(

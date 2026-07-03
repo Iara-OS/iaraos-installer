@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=Install elementary OS
-Comment=Install the system
+Name=Install IaraOS
+Comment=Install IaraOS with a polished desktop setup
 Exec=gnome-session-quit --no-prompt
 Icon=io.elementary.installer
 Terminal=false

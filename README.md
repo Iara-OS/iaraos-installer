@@ -1,9 +1,26 @@
-# Installer
-[![Translation status](https://l10n.elementary.io/widgets/installer/-/svg-badge.svg)](https://l10n.elementary.io/projects/installer/?utm_source=widget)
+# IaraOS Installer
 
 ![Screenshot](data/screenshot-progress.png?raw=true)
 
-An installer for open-source operating systems. See the [wiki](https://github.com/elementary/installer/wiki) for goals, design spec, user flow, and details about each step.
+A polished, step-by-step installer for IaraOS. It keeps the proven installer
+flow from the Pantheon ecosystem while replacing the user-facing experience
+with IaraOS branding, clearer recovery copy, and safer install decisions.
+
+The current application and daemon IDs still use `io.elementary.installer` for
+compatibility with existing installer sessions, resources, and backend wiring.
+Do not rename those IDs casually; migrate them only with a coordinated session,
+daemon, AppStream, and packaging transition.
+
+## IaraOS Direction
+
+- Present IaraOS as the installed operating system, not as an elementary OS
+  skin.
+- Default to the Wayland/Pantheon session and keep X11 paths as compatibility
+  support only.
+- Keep destructive operations explicit: users should know what disk will be
+  erased, what can be retried, and when the live session remains safe.
+- Keep the UI modular so partitioning, driver selection, recovery, and future
+  permission/admin flows can evolve independently.
 
 ## Building, Testing, and Installation
 
@@ -31,7 +48,9 @@ Run `meson build` to configure the build environment. Change to the build direct
     cd build
     ninja test
 
-To install, use `ninja install`, then execute with `io.elementary.installer`. Note that listing drives and actually installing requires root.
+To install, use `ninja install`, then execute with `io.elementary.installer`.
+Listing drives and installing require the installer daemon because these steps
+write to disks and system boot configuration.
 
     sudo ninja install
     io.elementary.installer
@@ -43,4 +62,3 @@ You can also use `--test` mode for development to disable destructive behaviors 
 For debug messages, set the `G_MESSAGES_DEBUG` environment variable, e.g. to `all`:
 
     G_MESSAGES_DEBUG=all io.elementary.installer
-

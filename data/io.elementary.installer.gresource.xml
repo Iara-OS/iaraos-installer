@@ -2,6 +2,7 @@
 <gresources>
   <gresource prefix="/io/elementary/installer">
     <file compressed="true">Application.css</file>
+    <file compressed="true" preprocess="xml-stripblanks">iaraos.svg</file>
     <file compressed="true">wallpaper.jpg</file>
   </gresource>
   <gresource prefix="/io/elementary/installer/icons">

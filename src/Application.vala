@@ -62,10 +62,10 @@ public class Installer.App : Gtk.Application {
     public override void activate () {
         var window = new MainWindow () {
             deletable = false,
-            default_height = 600,
-            default_width = 850,
+            default_height = 640,
+            default_width = 920,
             icon_name = application_id,
-            title = _("Install %s").printf (Utils.get_pretty_name ())
+            title = Utils.INSTALLER_NAME
         };
         window.present ();
         add_window (window);

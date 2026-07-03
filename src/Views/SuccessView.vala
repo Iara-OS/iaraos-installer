@@ -25,11 +25,11 @@ public class SuccessView : AbstractInstallerView {
             pixel_size = 128
         };
 
-        title = _("Continue Setting Up");
+        title = _("IaraOS Is Ready");
 
         var title_label = new Gtk.Label (title);
 
-        var primary_label = new Gtk.Label (_("%s has been installed").printf (Utils.get_pretty_name ())) {
+        var primary_label = new Gtk.Label (_("IaraOS has been installed successfully.")) {
             wrap = true,
             xalign = 0
         };
@@ -90,6 +90,6 @@ public class SuccessView : AbstractInstallerView {
             "Your device will automatically restart in %i seconds.",
             seconds_remaining
         ).printf (seconds_remaining) + " " +
-        _("After restarting you can set up a new user, or you can shut down now and set up a new user later.");
+        _("After restarting, complete the IaraOS setup flow. You can also shut down now and finish setup later.");
     }
 }

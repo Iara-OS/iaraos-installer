@@ -50,12 +50,12 @@ public class EncryptView : AbstractInstallerView {
         };
         overlay.add_overlay (overlay_image);
 
-        title = _("Enable Drive Encryption");
+        title = _("Protect Your Disk");
 
         var title_label = new Gtk.Label (title);
 
         var protect_row = new DescriptionRow (
-            _("Data will only be protected from others with physical access to this device when it is shut down."),
+            _("Encryption protects your IaraOS data from others with physical access while this device is shut down."),
             "security-high-symbolic",
             "green"
         );
@@ -86,9 +86,9 @@ public class EncryptView : AbstractInstallerView {
 
         pw_entry = new ValidatedEntry ();
 
-        var pw_label = new Granite.HeaderLabel (_("Encryption Password")) {
+        var pw_label = new Granite.HeaderLabel (_("Disk Password")) {
             mnemonic_widget = pw_entry,
-            secondary_text = _("A unique password for this device, not the password for your user account.")
+            secondary_text = _("Use a unique password for this device. It is separate from your user account.")
         };
 
         pw_levelbar = new Gtk.LevelBar.for_interval (0.0, 100.0);

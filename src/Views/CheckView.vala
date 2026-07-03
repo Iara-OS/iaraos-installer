@@ -45,7 +45,7 @@ public class Installer.CheckView : AbstractInstallerView {
             valign = Gtk.Align.END
         };
 
-        title = _("Before Installing");
+        title = _("Before Installing IaraOS");
 
         var title_label = new Gtk.Label (title) {
             valign = Gtk.Align.START
@@ -53,7 +53,7 @@ public class Installer.CheckView : AbstractInstallerView {
 
         var beta_view = new CheckView (
             _("Pre-Release Version"),
-            _("Only install on devices dedicated for development. <b>You will not be able to upgrade to a stable release</b>."),
+            _("Only install this IaraOS build on devices dedicated for testing. <b>You will not be able to upgrade to a stable release</b>."),
             "applications-development"
         );
 
@@ -83,7 +83,7 @@ public class Installer.CheckView : AbstractInstallerView {
 
         content_area.append (message_box);
 
-        var ignore_button = new Gtk.Button.with_label (_("Install Anyway"));
+        var ignore_button = new Gtk.Button.with_label (_("Install IaraOS Anyway"));
         ignore_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
         ignore_button.clicked.connect (() => next_step ());
 
@@ -101,16 +101,8 @@ public class Installer.CheckView : AbstractInstallerView {
             minimum_specs = false;
         }
 
-        var apt_sources = File.new_for_path ("/etc/apt/sources.list.d/elementary.list");
-        try {
-            var @is = apt_sources.read ();
-            var dis = new DataInputStream (@is);
-
-            if ("daily" in dis.read_line () || Installer.App.test_mode) {
-                message_box.append (beta_view);
-            }
-        } catch (Error e) {
-            critical ("Couldn't read apt sources: %s", e.message);
+        if (is_development_build () || Installer.App.test_mode) {
+            message_box.append (beta_view);
         }
 
         if (get_vm () || Installer.App.test_mode) {
@@ -137,6 +129,45 @@ public class Installer.CheckView : AbstractInstallerView {
         }
 
         return 0;
+    }
+
+    private static bool is_development_build () {
+        const string[] BUILD_MARKERS = {
+            "daily",
+            "devel",
+            "development",
+            "testing",
+            "unstable"
+        };
+        const string[] BUILD_INFO_PATHS = {
+            "/etc/apt/sources.list.d/iaraos.list",
+            "/etc/apt/sources.list.d/iaraos.sources",
+            "/etc/apt/sources.list",
+            "/etc/os-release"
+        };
+
+        foreach (unowned var path in BUILD_INFO_PATHS) {
+            if (!FileUtils.test (path, EXISTS)) {
+                continue;
+            }
+
+            try {
+                var stream = new DataInputStream (File.new_for_path (path).read ());
+                string? line;
+                while ((line = stream.read_line (null, null)) != null) {
+                    var normalized = line.down ();
+                    foreach (unowned var marker in BUILD_MARKERS) {
+                        if (marker in normalized) {
+                            return true;
+                        }
+                    }
+                }
+            } catch (Error e) {
+                warning ("Couldn't read build information from %s: %s", path, e.message);
+            }
+        }
+
+        return false;
     }
 
     private uint64 get_mem_info () {

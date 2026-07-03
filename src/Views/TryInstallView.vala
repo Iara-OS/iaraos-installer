@@ -19,11 +19,12 @@ public class Installer.TryInstallView : AbstractInstallerView {
     public signal void custom_step ();
 
     construct {
-        var type_image = new Gtk.Image.from_icon_name (Application.get_default ().application_id) {
+        var type_image = new Gtk.Image.from_resource ("/io/elementary/installer/iaraos.svg") {
             pixel_size = 128
         };
+        type_image.add_css_class ("brand-icon");
 
-        title = _("Try or Install");
+        title = _("Welcome to IaraOS");
 
         var type_label = new Gtk.Label (title);
 
@@ -33,25 +34,25 @@ public class Installer.TryInstallView : AbstractInstallerView {
         };
 
         var demo_button = new InstallTypeButton (
-            _("Try Demo Mode"),
+            _("Explore First"),
             "dialog-question",
-            _("Changes will not be saved, and data from your previous OS will be unchanged. Performance and features may not reflect the installed experience.")
+            _("Open a temporary IaraOS session. Nothing is saved, and your current system stays untouched.")
         ) {
             group = no_selection
         };
 
         var clean_install_button = new InstallTypeButton (
-            _("Erase Disk and Install"),
+            _("Install IaraOS"),
             "edit-clear",
-            _("Erase everything and install a fresh copy of %s.").printf (Utils.get_pretty_name ())
+            _("Erase the selected drive and set up a fresh, polished IaraOS desktop.")
         ) {
             group = no_selection
         };
 
         var custom_button = new InstallTypeButton (
-            _("Custom Install (Advanced)"),
+            _("Customize Installation"),
             "system-run",
-            _("Create, resize, or otherwise manage partitions manually. This method may lead to data loss.")
+            _("Choose partitions manually for advanced layouts, dual-boot setups, or separate data volumes.")
         ) {
             group = no_selection
         };
@@ -104,7 +105,7 @@ public class Installer.TryInstallView : AbstractInstallerView {
 
         custom_button.toggled.connect (() => {
             if (custom_button.active) {
-                next_button.label = _("Custom Install");
+                next_button.label = _("Customize Installation");
                 next_button.sensitive = true;
             }
         });

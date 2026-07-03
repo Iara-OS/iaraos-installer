@@ -21,11 +21,11 @@
             pixel_size = 128
         };
 
-        title = _("Additional Drivers");
+        title = _("Hardware Support");
 
         var title_label = new Gtk.Label (title);
 
-        var description_label = new Gtk.Label (_("Broadcom® Wi-Fi adapters, NVIDIA® graphics, and some virtual machines may not function properly without additional drivers. Most devices do not require additional drivers.")) {
+        var description_label = new Gtk.Label (_("IaraOS can include optional third-party drivers for Wi-Fi adapters, NVIDIA® graphics, and some virtual machines. Most devices work without them.")) {
             wrap = true,
             xalign = 0
         };
@@ -44,12 +44,12 @@
         );
 
         var install_later_row = new DescriptionRow (
-            _("Proprietary drivers can be installed later through System Settings → System, but an Internet connection will be required for all drivers."),
+            _("You can install proprietary drivers later from System Settings → System. An Internet connection will be required."),
             "io.elementary.settings-symbolic",
             "slate"
         );
 
-        var checkbutton_label = new Gtk.Label (_("Include third-party proprietary drivers when installing. I agree to their respective licenses and terms of use.")) {
+        var checkbutton_label = new Gtk.Label (_("Include third-party proprietary drivers. I agree to their respective licenses and terms of use.")) {
             wrap = true
         };
 
@@ -76,7 +76,7 @@
             action_name = "win.back"
         };
 
-        var next_button = new Gtk.Button.with_label (_("Erase and Install"));
+        var next_button = new Gtk.Button.with_label (_("Erase and Install IaraOS"));
         next_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
         next_button.clicked.connect (() => next_step ());
 
