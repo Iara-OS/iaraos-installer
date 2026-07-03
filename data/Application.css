@@ -71,13 +71,6 @@
         0 2px 3px alpha(@BLUEBERRY_900, 0.2);
     -gtk-icon-style: symbolic;
 }
-
-
-/*FIXME: Remove after Granite 7.7.0*/
-.numeric {
-    font-feature-settings: "tnum";
-}
-
 @keyframes rainbow-bg {
     from {
         background-image: linear-gradient(

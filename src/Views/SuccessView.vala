@@ -39,8 +39,7 @@ public class SuccessView : AbstractInstallerView {
             wrap = true,
             xalign = 0
         };
-        // FIXME: use granite constant when Granite 7.7.0 is released
-        secondary_label.add_css_class ("numeric");
+        secondary_label.add_css_class (Granite.CssClass.NUMERIC);
 
         var message_grid = new Gtk.Grid () {
             row_spacing = 6,
