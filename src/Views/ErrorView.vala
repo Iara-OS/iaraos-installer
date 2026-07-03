@@ -28,11 +28,11 @@ public class ErrorView : AbstractInstallerView {
             pixel_size = 128
         };
 
-        title = _("Could Not Install");
+        title = _("IaraOS Could Not Be Installed");
 
         var title_label = new Gtk.Label (title);
 
-        var description_label = new Gtk.Label (_("Installing %s failed, possibly due to a hardware error. The device may not restart properly. You can try the following:").printf (Utils.get_pretty_name ())) {
+        var description_label = new Gtk.Label (_("The installer stopped before IaraOS finished installing. This can happen because of a disk, power, hardware, or package error. Your current demo session is still available, and trying again is safe after checking the drive and power connection.")) {
             margin_bottom = 12,
             wrap = true,
             xalign = 0
@@ -42,7 +42,7 @@ public class ErrorView : AbstractInstallerView {
             margin_start = 6
         };
 
-        var try_label = new Gtk.Label (_("Try the installation again")) {
+        var try_label = new Gtk.Label (_("Run the IaraOS installation again")) {
             hexpand = true,
             wrap = true,
             xalign = 0
@@ -66,7 +66,7 @@ public class ErrorView : AbstractInstallerView {
             xalign = 0
         };
 
-        var terminal_button_label = new Gtk.Label (_("Details"));
+        var terminal_button_label = new Gtk.Label (_("Technical Details"));
 
         var terminal_button_box = new Gtk.Box (HORIZONTAL, 0);
         terminal_button_box.append (new Gtk.Image.from_icon_name ("utilities-terminal-symbolic"));
@@ -80,6 +80,11 @@ public class ErrorView : AbstractInstallerView {
         };
 
         terminal_button_label.mnemonic_widget = terminal_button;
+
+        var copy_details_button = new Gtk.Button.with_label (_("Copy Details")) {
+            halign = START
+        };
+        copy_details_button.add_css_class (Granite.STYLE_CLASS_FLAT);
 
         var buffer = new Gtk.TextBuffer (null) {
             text = log
@@ -104,7 +109,8 @@ public class ErrorView : AbstractInstallerView {
         grid.attach (restart_image, 0, 3);
         grid.attach (restart_label, 1, 3);
         grid.attach (terminal_button, 0, 4, 2);
-        grid.attach (terminal_revealer, 0, 5, 2);
+        grid.attach (copy_details_button, 0, 5, 2);
+        grid.attach (terminal_revealer, 0, 6, 2);
 
         title_area.append (image);
         title_area.append (title_label);
@@ -115,7 +121,7 @@ public class ErrorView : AbstractInstallerView {
 
         var demo_button = new Gtk.Button.with_label (_("Try Demo Mode"));
 
-        var install_button = new Gtk.Button.with_label (_("Try Installing Again"));
+        var install_button = new Gtk.Button.with_label (_("Try Installing IaraOS Again"));
         install_button.add_css_class (Granite.CssClass.SUGGESTED);
 
         action_box_end.append (restart_button);
@@ -133,6 +139,10 @@ public class ErrorView : AbstractInstallerView {
             if (terminal_button.active) {
                 terminal_view.attempt_scroll ();
             }
+        });
+
+        copy_details_button.clicked.connect (() => {
+            Gdk.Display.get_default ().get_clipboard ().set_text (log);
         });
     }
 }
